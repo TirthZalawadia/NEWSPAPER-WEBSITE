@@ -1,0 +1,144 @@
+*{
+    text-decoration: none;
+}
+
+.navbar {
+    background-color: black;
+    color: white;
+    font-family: sans-serif;
+    padding: 10px 15px;
+}
+
+.navdiv {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo a {
+    font-size: 30px;
+    color: white;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+li{
+    list-style: none;
+    display: inline;
+}
+
+.err{
+    color: white;
+    text-decoration: none;
+    padding: 8px;
+    width: 90px;
+    border-radius: 10px;
+    border: none;
+}
+
+li a {
+    color: white;
+    font-size: 20px;
+    margin: 25px;
+    font-weight: bold;
+}
+
+
+
+li a:hover{
+    color: red;
+}
+
+button {
+    background-color: red;
+    margin-left: 10px;
+    padding: 8px;
+    border-radius: 10px;
+    width: 90px; 
+    border: none;
+}
+
+.admin{
+    width: 117px;
+    background-color: red;
+}
+
+button a {
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    background-color: red;
+    
+}
+
+button:hover{
+    text-decoration: white;
+    
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    background-color: white;
+    margin-top: 30px;
+    font-family: sans-serif;
+}
+
+.container div {
+    height: 400px;
+    width: 400px;
+    background-color: white;
+    margin: 50px;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 5px 5px 25px #0000005f;
+    padding: 10px;
+}
+
+h1{
+    text-align: center;
+    color: black;
+}
+
+p{
+    text-align: center;
+    margin: 10px;
+}
+
+p img {
+    border: none;
+    border-radius: 10px;
+    margin-top: -2px;
+}
+
+.readmore{
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-left: 145px;
+    margin-top: 15px;
+    width: 100px;
+    text-decoration: none;
+}
+
+.readmore:hover{
+    background-color: red;
+    text-decoration: none;
+}
+
+footer{
+    background-color: black;
+    padding: 20px;
+    
+ } 
+
+footer p {
+    color: white;
+    font-weight: bold;
+    font-size: medium;
+}
+
+

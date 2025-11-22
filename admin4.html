@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manage User</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background-color: #1a1a1a;
+      color: #fff;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .logo::before {
+      content: "";
+      display: block;
+      width: 28px;
+      height: 20px;
+      background: linear-gradient(to bottom, #aaa 4px, transparent 4px, #aaa 8px, transparent 8px, #aaa 12px, transparent 12px);
+      background-size: 100% 4px;
+    }
+
+     ul li a{
+        text-decoration: none;
+        color: white;
+    }
+
+    .menu-list {
+      list-style: none;
+    }
+
+    .menu-list li {
+      padding: 14px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+      border-radius: 6px;
+      margin-bottom: 5px;
+    }
+
+    .menu-list li:hover {
+      background-color: #333;
+    }
+
+    .menu-list li.active {
+      background-color: #333;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .add-btn {
+      background-color: #5d6d5b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .add-btn:hover {
+      background-color: #4a5a47;
+    }
+
+    .search-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-bar {
+      padding: 10px 40px 10px 15px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 250px;
+      outline: none;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 12px;
+      color: #888;
+      font-size: 18px;
+      pointer-events: none;
+    }
+
+    /* User Table */
+    .user-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .user-table th {
+      text-align: left;
+      padding: 12px 15px;
+      font-weight: 700;
+      font-size: 18px;
+      border-bottom: 2px solid #eee;
+    }
+
+    .user-table td {
+      padding: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .user-table tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-edit,
+    .btn-delete {
+      background-color: #5d6d5b;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-edit:hover {
+      background-color: #4a8a47;
+    }
+
+    .btn-delete {
+      background-color: #6d5b5b;
+    }
+
+    .btn-delete:hover {
+      background-color: #5a4747;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-bar {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        padding: 20px;
+      }
+      .main-content {
+        padding: 20px;
+      }
+      .user-table th,
+      .user-table td {
+        font-size: 14px;
+        padding: 10px 8px;
+      }
+      .page-title {
+        font-size: 26px;
+      }
+      .action-btns {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">MENU</div>
+    <ul class="menu-list">
+      <li><a href="admin1.html">• DASHBOARD</a></li>
+      <li><a href="admin2.html">• MANAGE ARTICLE</a></li>
+      <li><a href="admin3.html">• ADD/EDIT ARTICLE</a></li>
+      <li class="active"><a href="admin4.html">• MANAGE USER</a></li>
+      <li><a href="admin.html">• LOGOUT</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1 class="page-title">MANAGE USER</h1>
+
+    <div class="controls">
+      <button class="add-btn">ADD USER</button>
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="SEARCH BAR">
+        <span class="search-icon">Search</span>
+      </div>
+    </div>
+
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>NAME</th>
+          <th>ROLE</th>
+          <th>EMAIL</th>
+          <th>ACTION</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>TIRTH</td>
+          <td>EDITOR</td>
+          <td>tirth@gmail.com</td>
+          <td class="action-btns">
+            <button class="btn-edit">EDIT</button>
+            <button class="btn-delete">DLT</button>
+          </td>
+        </tr>
+        <tr>
+          <td>YUG</td>
+          <td>REPORTER</td>
+          <td>yug@gmail.com</td>
+          <td class="action-btns">
+            <button class="btn-edit">EDIT</button>
+            <button class="btn-delete">DLT</button>
+          </td>
+        </tr>
+        <tr>
+          <td>PUJAN</td>
+          <td>EDITOR</td>
+          <td>pujan@gmail.com</td>
+          <td class="action-btns">
+            <button class="btn-edit">EDIT</button>
+            <button class="btn-delete">DLT</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+
+</body>
+</html>
